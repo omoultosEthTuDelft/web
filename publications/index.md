@@ -806,9 +806,7 @@ publications:
 ---
 
 <div id="publications" class="row">
-<div style="text-align: justify;" class="col-sm-12">
-<br/>
-<!-- <br/> -->
+<div class="col-sm-12">
 
 <div id="year-nav"></div>
 

@@ -7,7 +7,6 @@ title: "Research projects"
 
 
 <section>
-<br/>
 <h3>Active projects</h3>
 
 <div class="project-card has-art">

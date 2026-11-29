@@ -83,7 +83,6 @@ title: "Scientific software"
   }
 </style>
 
-<br/>
 
 <div class="sw-grid">
 

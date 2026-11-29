@@ -5,8 +5,8 @@ title: "Alumni"
 ---
 
 <style>
-  strong.topic-visitor { color: #5f9e63; }
-  strong.topic-intern { color: #c96b62; }
+  strong.topic-visitor { color: var(--accent); }
+  strong.topic-intern { color: #c2410c; }
   #people section ul { padding-left: 0; }
   #people section ul > li {
     list-style: none;
@@ -27,13 +27,12 @@ title: "Alumni"
   @media (max-width: 768px) {
     #people section ul > li { display: block; }
     .al-head, .al-topic, .al-now { display: block; }
-    .al-now { font-size: 0.9em; color: #6c757d; }
+    .al-now { font-size: 0.9em; color: var(--muted); }
   }
 </style>
 
 <div id="people" class="row">
-<div class="text-justify col-sm-10">
-	<br/><br/>
+<div class="col-sm-10">
 
 <h3>Former PhD students</h3>
 <section markdown="1">
@@ -97,7 +96,7 @@ title: "Alumni"
 - <span class="al-head">[Zsolt Csaszar](https://www.linkedin.com/in/zsolt-csaszar/?originalSubdomain=nl)<span class="al-years">2016-2017</span></span> <span class="al-topic"><strong><a href="../assets/publications/26.Nikolaidis_AIChE_2018_65_792.pdf"> Monte Carlo simulations of the phase equilibria of light/heavy hydrocarbon mixtures</a></strong>.</span> <span class="al-now">Now at [ASML](https://www.asml.com/en)</span>
 </section>
 
-<h3>Former <span style="color:#5f9e63">Visiting Researchers</span> and <span style="color:#c96b62">Interns</span></h3>
+<h3>Former <span style="color: var(--accent)">Visiting Researchers</span> and <span style="color: #c2410c">Interns</span></h3>
 <section markdown="1">
 
 - <span class="al-head">Anouk van Giezen<span class="al-years">2026</span></span> <span class="al-topic"><strong class="topic-intern">Creating a tool for Environmental Cost Indicator (ECI) for objects</strong>, w/ [Hoogheemraadschap van Rijnland](https://www.rijnland.net).</span>
