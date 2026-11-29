@@ -38,13 +38,18 @@
   }
 
   // ---------- layout: small force simulation, run once ----------
+  // three shapes: 'wide' (desktop, nothing selected), 'open' (desktop with the
+  // paper panel beside it: a squarer molecule for the narrower column) and
+  // 'narrow' (phones: a tall molecule)
   var W, H, FONT;
-  function layout() {
-    var narrow = stage.clientWidth < 640;
-    W = narrow ? 600 : 1000; H = narrow ? 860 : 600; FONT = narrow ? 24 : 16;
+  function layout(m) {
+    var narrow = m !== 'wide';
+    W = m === 'narrow' ? 600 : m === 'open' ? 800 : 1000;
+    H = m === 'narrow' ? 860 : m === 'open' ? 780 : 600;
+    FONT = m === 'narrow' ? 24 : m === 'open' ? 21 : 16;
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     areas.forEach(function (a, k) {
-      a.r = (narrow ? 28 : 20) + (narrow ? 7.5 : 6.2) * Math.sqrt(a.papers.length);
+      a.r = (m === 'narrow' ? 28 : m === 'open' ? 25 : 20) + (m === 'narrow' ? 7.5 : m === 'open' ? 7 : 6.2) * Math.sqrt(a.papers.length);
       var t = k / areas.length * Math.PI * 2;
       a.x = W / 2 + Math.cos(t) * W * 0.35; a.y = H / 2 + Math.sin(t) * H * 0.3;
       a.vx = a.vy = 0;
@@ -55,12 +60,12 @@
         areas.forEach(function (b) {
           if (a === b) return;
           var dx = a.x - b.x, dy = a.y - b.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
-          var min = a.r + b.r + FONT * 6.5;              // room for the labels under each sphere
+          var min = a.r + b.r + FONT * (m === 'narrow' ? 4.2 : 6.5);   // room for the labels under each sphere
           var f = 60000 / (d * d) + (d < min ? (min - d) * 0.8 : 0);
           a.vx += dx / d * f * 0.05; a.vy += dy / d * f * 0.05;
         });
         // pull harder vertically than horizontally so the molecule fits the stage's shape
-        a.vx += (W / 2 - a.x) * (narrow ? 0.008 : 0.0035); a.vy += (H / 2 - a.y) * (narrow ? 0.0035 : 0.009);
+        a.vx += (W / 2 - a.x) * (m === 'narrow' ? 0.03 : m === 'open' ? 0.006 : 0.0035); a.vy += (H / 2 - a.y) * (m === 'narrow' ? 0.0035 : m === 'open' ? 0.005 : 0.009);
       });
       // keep labels at a similar height from overlapping each other
       areas.forEach(function (a) {
@@ -102,6 +107,21 @@
         a.vx *= 0.8; a.vy *= 0.8;
         a.x += a.vx * cool; a.y += a.vy * cool;
       });
+    }
+    // final hard pass: no two spheres may touch, whatever the bond pulls did
+    for (var pass = 0; pass < 60; pass++) {
+      var moved = false;
+      areas.forEach(function (a) {
+        areas.forEach(function (b) {
+          if (a === b) return;
+          var dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 1, need = a.r + b.r + FONT * 1.2;
+          if (d < need) {
+            var push = (need - d) / 2 + 0.5;
+            a.x -= dx / d * push; a.y -= dy / d * push; b.x += dx / d * push; b.y += dy / d * push; moved = true;
+          }
+        });
+      });
+      if (!moved) break;
     }
     // Zoom the view box to the molecule (spheres + labels) instead of moving the
     // spheres, so text, spheres and spacing all scale together and never collide.
@@ -225,7 +245,7 @@
     g.addEventListener('mouseleave', function () { hovered = null; highlight(); hideTip(); });
     g.addEventListener('click', function (e) { e.stopPropagation(); select(make()); });
     g.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(make()); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(make(), true); }
     });
     g.addEventListener('focus', function () { hovered = make(); highlight(); });
     g.addEventListener('blur', function () { hovered = null; highlight(); });
@@ -251,66 +271,92 @@
       b.g.classList.toggle('is-selected', !!(selected && selected.type === 'pair' && selected.bond === b));
     });
   }
+  var graph = stage.querySelector('.areas-graph');
   function showTip(s, e) {
     if (!s) return;
     tip.innerHTML = s.type === 'area'
-      ? '<strong>' + s.area.title + '</strong><span>' + s.area.papers.length + ' papers</span>'
-      : '<strong>' + s.bond.a.title + ' + ' + s.bond.b.title + '</strong><span>' + s.bond.w + ' shared paper' + (s.bond.w > 1 ? 's' : '') + '</span>';
-    var r = stage.getBoundingClientRect();
-    tip.style.left = Math.min(e.clientX - r.left + 14, r.width - 230) + 'px';
+      ? '<strong>' + esc(s.area.title) + '</strong><span>' + esc(s.area.scope) + '</span>'
+      : '<strong>' + esc(s.bond.a.title) + ' + ' + esc(s.bond.b.title) + '</strong><span>Papers spanning both areas</span>';
+    var r = graph.getBoundingClientRect();
+    tip.style.left = Math.max(8, Math.min(e.clientX - r.left + 14, r.width - 240)) + 'px';
     tip.style.top = (e.clientY - r.top + 14) + 'px';
     tip.classList.add('show');
   }
   function hideTip() { tip.classList.remove('show'); }
 
-  // ---------- paper list ----------
-  var listTitle = document.getElementById('areas-list-title'),
-      listScope = document.getElementById('areas-list-scope'),
-      listEl = document.getElementById('areas-papers'),
-      resetBtn = document.getElementById('areas-reset');
-  resetBtn.addEventListener('click', function () { select(null); });
+  // ---------- paper panel ----------
+  // Wide screens: the panel opens beside the molecule (two columns inside the
+  // dark stage). Narrow screens: it opens directly below it. It is ordinary page
+  // content in both cases — no overlays, no nested scrolling.
+  var panel = document.getElementById('areas-panel'),
+      panelTitle = document.getElementById('areas-panel-title'),
+      panelScope = document.getElementById('areas-panel-scope'),
+      listEl = document.getElementById('areas-papers');
+  document.getElementById('areas-close').addEventListener('click', function () { select(null); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && selected) select(null); });
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
-  function select(s) {
+
+  // "Journal of Physical Chemistry B (2026), 130, 7718" -> journal + year
+  function venueParts(v) {
+    v = String(v || '');
+    var y = (v.match(/\b(19|20)\d{2}\b/) || [''])[0];
+    var j = v.split('(')[0].split(/,\s*\d/)[0].replace(/[\s,]+$/, '');
+    return { journal: j, year: y };
+  }
+  // "Bowen Sha, Akhilesh Soodan, ..., and Othonas A. Moultos" -> "Sha et al."
+  function firstAuthor(a) {
+    var list = String(a || '').replace(/\s+and\s+/g, ', ').split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!list.length) return '';
+    var last = list[0].split(/\s+/).pop();
+    return list.length > 1 ? last + ' et al.' : last;
+  }
+
+  function select(s, viaKeyboard) {
+    var wasOpen = !!selected;
     selected = s; highlight(); renderList();
     // shareable link: /areas/#hydrogen or /areas/#hydrogen+water
     var h = !s ? '' : s.type === 'area' ? s.area.key : s.bond.a.key + '+' + s.bond.b.key;
     if (history.replaceState) history.replaceState(null, '', h ? '#' + h : location.pathname);
+    if (!s) return;
+    if (viaKeyboard) panelTitle.focus({ preventScroll: true });
+    // on narrow screens the list sits below the molecule: bring it into view
+    if (!wasOpen && window.matchMedia('(max-width: 899.98px)').matches) {
+      panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
   }
+
   function renderList() {
-    var list, title, scope = '';
-    var section = document.getElementById('areas-list');
-    section.hidden = !selected;          // papers appear only for a selection
+    stage.classList.toggle('is-open', !!selected);
+    panel.hidden = !selected;
+    build();
     if (!selected) { listEl.innerHTML = ''; return; }
+    var list, title, scope;
     if (selected.type === 'area') { list = selected.area.papers; title = selected.area.title; scope = selected.area.scope; }
-    else { list = selected.bond.papers; title = selected.bond.a.title + ' + ' + selected.bond.b.title; scope = 'Papers that span both areas'; }
-    listTitle.innerHTML = esc(title) + ' <span class="areas-count">' + list.length + ' paper' + (list.length === 1 ? '' : 's') + '</span>';
-    listScope.textContent = scope;
-    listEl.innerHTML = list.map(function (p) {
-      var tags = p.topics.map(function (t) {
-        var a = byKey[t];
-        return '<button type="button" class="paper-tag" data-key="' + t + '"><i style="background:' + a.color + '"></i>' + esc(a.title) + '</button>';
-      }).join('');
-      return '<article class="paper"><div class="pub-number">' + p.n + '</div><div class="paper-body">' +
-        '<div class="pub-title">' + p.title + '</div>' +
-        '<div class="pub-authors">' + esc(p.authors) + '.</div>' +
-        '<div class="pub-venue">' + esc(p.venue) + '.</div>' +
-        '<div class="paper-meta">' + tags +
-        (p.pdf ? '<a class="badge badge-pill badge-pub" href="' + DATA.base + '/' + p.pdf + '"><i class="fa fa-download"></i>&nbsp;PDF</a>' : '') +
-        '</div></div></article>';
+    else { list = selected.bond.papers; title = selected.bond.a.title + ' + ' + selected.bond.b.title; scope = 'Papers spanning both areas'; }
+    panelTitle.textContent = title;
+    panelScope.textContent = scope;
+    listEl.innerHTML = list.map(function (p, i) {
+      var v = venueParts(p.venue), meta = [firstAuthor(p.authors), v.journal, v.year].filter(Boolean).map(esc).join(' &middot; ');
+      var t = p.pdf ? '<a href="' + DATA.base + '/' + p.pdf + '" target="_blank" rel="noopener">' + p.title + '</a>' : p.title;
+      return '<li style="--i:' + Math.min(i, 14) + '"><div class="pp-title">' + t + '</div><div class="pp-meta">' + meta + '</div></li>';
     }).join('');
+    // restart the entrance animation on every change of selection
+    panel.classList.remove('is-entering'); void panel.offsetWidth; panel.classList.add('is-entering');
   }
-  listEl.addEventListener('click', function (e) {
-    var b = e.target.closest('.paper-tag');
-    if (b) { select({ type: 'area', area: byKey[b.dataset.key] }); stage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
-  });
 
   // ---------- go ----------
-  var mode = null;
+  var mode = null, swapTimer;
   function build() {
-    var m = stage.clientWidth < 640 ? 'narrow' : 'wide';
+    var m = stage.clientWidth < 640 ? 'narrow'
+          : (selected && window.matchMedia('(min-width: 900px)').matches) ? 'open' : 'wide';
     if (m === mode) return;
-    mode = m; layout(); draw(); highlight();
+    var first = mode === null;
+    mode = m;
+    function relayout() { layout(m); draw(); highlight(); svg.style.opacity = ''; }
+    if (first || reduce) { relayout(); return; }
+    svg.style.opacity = '0';                       // quick crossfade between shapes
+    clearTimeout(swapTimer); swapTimer = setTimeout(relayout, 170);
   }
   build(); renderList();
   (function fromHash() {

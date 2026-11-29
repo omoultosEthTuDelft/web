@@ -8,22 +8,25 @@ description: "Othonas Moultos's research areas — hydrogen, CO2, water, porous 
 
 <div class="areas-stage" id="areas-stage">
   <h1 class="areas-stage-title">Otto&rsquo;s research</h1>
-  <svg id="areas-svg" role="img" aria-labelledby="areas-svg-title">
-    <title id="areas-svg-title">Network of research areas connected by shared publications</title>
-  </svg>
-  <div class="areas-tip" id="areas-tip" role="status" aria-live="polite"></div>
-</div>
-
-<section class="areas-list" id="areas-list" hidden>
-  <div class="areas-list-head">
-    <div>
-      <h3 id="areas-list-title"></h3>
-      <p id="areas-list-scope" class="areas-list-scope"></p>
+  <div class="areas-body">
+    <div class="areas-graph">
+      <svg id="areas-svg" role="img" aria-labelledby="areas-svg-title">
+        <title id="areas-svg-title">Network of research areas connected by shared publications</title>
+      </svg>
+      <div class="areas-tip" id="areas-tip" aria-hidden="true"></div>
     </div>
-    <button type="button" class="areas-reset" id="areas-reset">Clear selection</button>
+    <aside class="areas-panel" id="areas-panel" aria-labelledby="areas-panel-title" hidden>
+      <div class="areas-panel-head">
+        <div>
+          <h2 id="areas-panel-title" tabindex="-1"></h2>
+          <p id="areas-panel-scope"></p>
+        </div>
+        <button type="button" class="areas-close" id="areas-close" aria-label="Close list">&times;</button>
+      </div>
+      <ol class="areas-papers" id="areas-papers"></ol>
+    </aside>
   </div>
-  <div id="areas-papers"></div>
-</section>
+</div>
 
 <script id="areas-data" type="application/json">
 { "base": {{ site.url | jsonify }},
