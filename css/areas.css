@@ -40,8 +40,11 @@
             paint-order: stroke; stroke: rgba(11,26,42,.85); stroke-width: 4px; stroke-linejoin: round; }
 
 /* dim everything that isn't related to the hovered / selected item */
-.areas-stage.has-focus .ar-atom:not(.is-lit) { opacity: .28; }
-.areas-stage.has-focus .ar-bond:not(.is-lit) .ar-bond-line { opacity: .12; }
+.areas-stage.has-focus .ar-atom:not(.is-lit) { opacity: .22; }
+.areas-stage.has-focus .ar-atom.is-lit:not(.is-main) { opacity: .55; }      /* connected areas: visible but secondary */
+.areas-stage.has-focus .ar-atom.is-lit:not(.is-main) .ar-label { fill: #9fb2c1; }
+.areas-stage.has-focus .ar-bond:not(.is-lit) .ar-bond-line { opacity: .1; }
+.areas-stage.has-focus .ar-bond.is-lit:not(.is-selected) .ar-bond-line { opacity: .6; }
 .ar-atom, .ar-bond { transition: opacity .25s ease; }
 
 .areas-tip {
@@ -67,6 +70,7 @@
 
 .areas-panel {
   align-self: start;
+  overflow: hidden;
   margin: 0 16px 16px;
   padding: 22px 24px 10px;
   border-radius: 16px;
@@ -78,7 +82,14 @@
 @media (min-width: 900px) { .areas-panel { margin: 16px 20px 20px 0; } }
 .areas-panel[hidden] { display: none; }
 
-.areas-panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 8px; }
+.areas-panel-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 14px;
+  margin: -22px -24px 6px; padding: 20px 24px 18px;
+  background: rgba(4, 12, 24, .62);
+  border-bottom: 1px solid rgba(255,255,255,.10);
+  border-left: 5px solid var(--area, #2dd4bf);
+  border-radius: 16px 16px 0 0;
+}
 .areas-panel-head h2 {
   margin: 0; font-size: 1.35rem; color: #fff; outline: none;
 }

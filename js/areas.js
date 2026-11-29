@@ -335,6 +335,7 @@
     if (selected.type === 'area') { list = selected.area.papers; title = selected.area.title; scope = selected.area.scope; }
     else { list = selected.bond.papers; title = selected.bond.a.title + ' + ' + selected.bond.b.title; scope = 'Papers spanning both areas'; }
     panelTitle.textContent = title;
+    panel.style.setProperty('--area', selected.type === 'area' ? selected.area.color : selected.bond.a.color);
     panelScope.textContent = scope;
     listEl.innerHTML = list.map(function (p, i) {
       var v = venueParts(p.venue), meta = [firstAuthor(p.authors), v.journal, v.year].filter(Boolean).map(esc).join(' &middot; ');
