@@ -271,19 +271,26 @@ hr { border-color: var(--line); }
 .hero a, .hero a:visited { color: #fff; background-image: linear-gradient(rgba(143,227,216,.6), rgba(143,227,216,.6)); background-size: 100% 1px; }
 .hero a:hover { color: #8fe3d8; }
 
-.hero-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.8rem; }
+.hero-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2rem; }
 .hero .hero-links a {
-  display: inline-flex; align-items: center; gap: .5em;
-  padding: 7px 14px;
+  display: inline-flex; align-items: center; gap: .55em;
+  padding: 9px 17px;
   border-radius: 999px;
-  font-size: .85rem; font-weight: 500;
-  color: #e6f1f5;
-  background: rgba(255,255,255,.06);
-  border: 1px solid rgba(255,255,255,.14);
+  font-size: .92rem; font-weight: 600;
+  color: #fff;
+  background: rgba(28,53,80,.88);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,.28);
+  box-shadow: 0 2px 10px rgba(0,0,0,.25);
   background-image: none;
-  transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+  transition: background-color .2s ease, border-color .2s ease, transform .2s ease, box-shadow .2s ease;
 }
-.hero .hero-links a:hover { background: rgba(20,184,166,.18); border-color: rgba(143,227,216,.6); color: #fff; transform: translateY(-1px); }
+.hero .hero-links a i { color: #5eead4; font-size: 1.05em; transition: color .2s ease; }
+.hero .hero-links a:hover, .hero .hero-links a:focus-visible {
+  background: var(--accent); border-color: #5eead4; color: #fff;
+  transform: translateY(-2px); box-shadow: 0 6px 18px rgba(20,184,166,.35); outline: none;
+}
+.hero .hero-links a:hover i, .hero .hero-links a:focus-visible i { color: #fff; }
 
 .hero-photo { position: relative; justify-self: center; }
 .hero-photo img {
@@ -301,7 +308,8 @@ hr { border-color: var(--line); }
   .hero-photo { order: -1; justify-self: start; }
   .hero-photo img { width: 140px; height: 140px; border-width: 3px; }
   .hero-links a span { display: none; }
-  .hero-links a { padding: 9px 11px; }
+  .hero .hero-links a { padding: 11px 13px; }
+  .hero .hero-links a i { font-size: 1.15em; }
 }
 
 /* ---------- Home: about + contact ---------- */
