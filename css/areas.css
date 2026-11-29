@@ -40,10 +40,10 @@
             paint-order: stroke; stroke: rgba(11,26,42,.85); stroke-width: 4px; stroke-linejoin: round; }
 
 /* dim everything that isn't related to the hovered / selected item */
-.areas-stage.has-focus .ar-atom:not(.is-lit) { opacity: .22; }
+.areas-stage.has-focus .ar-atom:not(.is-lit) { opacity: .1; }
 .areas-stage.has-focus .ar-atom.is-lit:not(.is-main) { opacity: .55; }      /* connected areas: visible but secondary */
 .areas-stage.has-focus .ar-atom.is-lit:not(.is-main) .ar-label { fill: #9fb2c1; }
-.areas-stage.has-focus .ar-bond:not(.is-lit) .ar-bond-line { opacity: .1; }
+.areas-stage.has-focus .ar-bond:not(.is-lit) .ar-bond-line { opacity: .04; }
 .areas-stage.has-focus .ar-bond.is-lit:not(.is-selected) .ar-bond-line { opacity: .6; }
 .ar-atom, .ar-bond { transition: opacity .25s ease; }
 
