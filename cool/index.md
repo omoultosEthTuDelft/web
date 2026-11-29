@@ -81,7 +81,6 @@ title: "Cool"
   }
 </style>
 
-<br/>
 
 <div class="cool-gallery">
 
@@ -108,7 +107,7 @@ title: "Cool"
     <source src="videos/nafionMD.mp4" type="video/mp4">
   </video>
   <div class="cool-body">
-    <p class="cool-desc">MD simulation of the electroosmotic drag of H+ in a nafion membrane (<span style="color: #e74c3c; font-weight: 500;">protons</span>, <span style="color: var(--accent); font-weight: 500;">water</span>). Such membranes are used in electrochemical hydrogen compressors. The simulations were performed by <a href="https://www.linkedin.com/in/arahbari/?originalSubdomain=nl">Dr. Reza Rahbari</a> as a part of our <a href="https://www.rvo.nl">RVO</a> funded project "Hy &amp; Dry", in collaboration with <a href="https://hyethydrogen.com">HyET Hydrogen</a>.</p>
+    <p class="cool-desc">MD simulation of the electroosmotic drag of H+ in a nafion membrane (<span style="color: #e4434b; font-weight: 500;">protons</span>, <span style="color: var(--accent); font-weight: 500;">water</span>). Such membranes are used in electrochemical hydrogen compressors. The simulations were performed by <a href="https://www.linkedin.com/in/arahbari/?originalSubdomain=nl">Dr. Reza Rahbari</a> as a part of our <a href="https://www.rvo.nl">RVO</a> funded project "Hy &amp; Dry", in collaboration with <a href="https://hyethydrogen.com">HyET Hydrogen</a>.</p>
     <div class="cool-links">
       <a href="../assets/publications/65.Rahbari_JPCC_2022_126_8121.pdf"><span class="fa-solid fa-book"></span> Publication</a>
     </div>

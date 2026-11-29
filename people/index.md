@@ -4,8 +4,7 @@ title: "People"
 ---
 
 <div id="people" class="row">
-<div class="text-justify col-sm-12">
-<br/><br/>
+<div class="col-sm-12">
 
 <h3>PhD students</h3>
 <div class="row phd-grid">

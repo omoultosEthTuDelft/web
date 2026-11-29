@@ -62,6 +62,7 @@ a:hover { color: var(--accent-ink); text-decoration: none; background-size: 100%
 .year-nav-link, .gallery a, .person-card a:has(img), a:has(> img) { background-image: none; }
 
 .site-main { padding-top: 8px; padding-bottom: 40px; flex: 1 0 auto; width: 100%; }
+body:not(.is-home) .site-main { padding-top: 40px; }   /* one consistent top gap on inner pages */
 .site-footer { flex-shrink: 0; }
 
 @media (min-width: 768px) {
@@ -461,6 +462,8 @@ hr { border-color: var(--line); }
   color: var(--ink);
   margin: 2px 0 2px;
 }
+.person-card .name a, .person-card .name a:visited { color: var(--ink); }   /* names look the same, linked or not */
+.person-card .name a:hover { color: var(--accent); }
 .person-card .research { font-size: .93rem; line-height: 1.5; color: var(--text); }
 .person-card .collab { font-size: .82rem; line-height: 1.5; color: var(--muted); margin-top: 4px; }
 
@@ -663,3 +666,11 @@ body #chat-bubble:hover { background: var(--accent); }
   .project-card.has-art { grid-template-columns: 76px minmax(0, 1fr); column-gap: 16px; padding: 16px; }
   .project-art { width: 76px; height: 76px; border-radius: 10px; }
 }
+
+/* course cards on the Teaching page reuse .project-card; link to the course site */
+.course-link, .course-link:visited {
+  display: inline-flex; align-items: center; gap: .4em;
+  margin: 12px 0 0 10px; font-size: .85rem; font-weight: 600; color: var(--accent);
+}
+.course-link span { transition: transform .2s ease; }
+.course-link:hover span { transform: translateX(3px); }

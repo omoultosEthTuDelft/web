@@ -51,8 +51,7 @@ title: "Photos"
   }
 </style>
 
-<br/>
-<p style="text-align: center; color: #777; font-size: 0.9rem;">Click on photos to enlarge.</p>
+<p style="text-align: center; color: var(--muted); font-size: 0.9rem;">Click on photos to enlarge.</p>
 <div class="photo-masonry">
 
 <div class="gallery">
