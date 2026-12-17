@@ -55,6 +55,13 @@ title: "Photos"
 <div class="photo-masonry">
 
 <div class="gallery">
+  <a target="_blank" href="photos/defenceTim.jpg">
+    <img loading="lazy" src="photos/thumbs/defenceTim.jpg" alt="MSc defence of Tim Deutman" width="600" height="auto">
+  </a>
+  <div class="desc"> Tim Deutman graduated! MSc thesis on Simulation and Cost Analysis of a Modular Alkaline Water Electrolysis Plant Coupled to Renewable Energy, in collaboration with <a href="https://xintc.global">XINTC</a>. People in the photo from left to right: Tim Nijssen, Albert Bos (XINTC), Tim, Otto, Luis Cutz, and Reza Rahbari (<a href="https://www.stedin.net">Stedin</a>). (Delft, December 2026)</div>
+</div>
+
+<div class="gallery">
   <a target="_blank" href="photos/graduationAlessia.jpg">
     <img loading="lazy" src="photos/thumbs/graduationAlessia.jpg" alt="MSc graduation of Alessia Bisconti" width="600" height="auto">
   </a>
