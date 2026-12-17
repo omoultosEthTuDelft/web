@@ -101,6 +101,14 @@ title: "People"
       <div class="collab">w/ Dr. Ana Somoza-Tornos (Chemical Engineering, TU Delft) and Valor International Holding, UAE</div>
     </div>
   </div>
+
+  <div class="col-12 mb-3">
+    <div class="person-card">
+      <img src="photos/Julius.jpg" class="rounded-circle" alt="Julius Meddens">
+      <div class="name"><a href="https://www.linkedin.com/in/julius-meddens-92398b150/">Julius Meddens</a></div>
+      <div class="research">Molecular Simulation of Nanoporous Media for PFAS Capture</div>
+    </div>
+  </div>
 </div>
 
 <h3>Visiting students</h3>
