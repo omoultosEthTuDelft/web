@@ -87,16 +87,6 @@ title: "People"
 
   <div class="col-12 mb-3">
     <div class="person-card">
-      <img src="photos/Tim.jpeg" class="rounded-circle" alt="Tim Deutman">
-      <div class="name">Tim Deutman</div>
-      <div class="research">Integrating a Physically-Informed Digital Twin for Modular Alkaline Water Electrolysis</div>
-      <div class="collab">w/ <a href="https://xintc.global">XINTC</a></div>
-    </div>
-  </div>
-
-
-  <div class="col-12 mb-3">
-    <div class="person-card">
       <img src="photos/Arno.jpg" class="rounded-circle" alt="Arno Soetens">
       <div class="name">Arno Soetens</div>
       <div class="research">Generative data for training machine learning algorithms based on molecular simulations</div>
