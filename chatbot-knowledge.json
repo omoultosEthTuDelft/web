@@ -10,7 +10,7 @@ permalink: /chatbot-knowledge.json
 {% assign projects_page = site.pages | where: "title", "Research projects" | first %}
 {% assign photos_page = site.pages | where: "title", "Photos" | first %}
 {% assign cool_page = site.pages | where: "title", "Cool" | first %}
-{% assign home_page = site.pages | where: "title", "Main page" | first %}
+{% assign home_page = site.pages | where: "url", "/" | first %}
 {
   "lastUpdated": {{ site.time | date: "%Y-%m-%d" | jsonify }},
   "siteUrl": {{ site.url | jsonify }},

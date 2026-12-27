@@ -1,2 +1,2 @@
 User-agent: *
-Disallow: /theses/
+Disallow: /web/alumni/theses/

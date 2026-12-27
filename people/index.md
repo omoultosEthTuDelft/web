@@ -31,7 +31,7 @@ title: "People"
     <div class="person-card">
       <img src="photos/Gabriele.jpg" class="rounded-circle" alt="Gabriele Blasi">
       <div class="name">Gabriele Blasi</div>
-      <div class="research">HARMony project</div>
+      <div class="research">HARMOny project</div>
       <div class="collab">Promotors: Otto Moultos, <a href="https://research.wur.nl/en/persons/costas-nikiforidis/">Costas Nikiforidis</a></div>
     </div>
   </div>
@@ -135,7 +135,7 @@ title: "People"
 <h3>Interns</h3>
 <section markdown="1">
 
-- [Alex Collet]() <strong>Development of Equations of State from Machine Learning Potentials</strong>, w/ [Prof. Erich A. Müller](https://www.imperial.ac.uk/people/e.muller), [Imperial College London](https://www.imperial.ac.uk/chemical-engineering).
+- Alex Collet, <strong>Development of Equations of State from Machine Learning Potentials</strong>, w/ [Prof. Erich A. Müller](https://www.imperial.ac.uk/people/e.muller), [Imperial College London](https://www.imperial.ac.uk/chemical-engineering).
 
 </section>
 
