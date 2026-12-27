@@ -692,8 +692,16 @@ document.addEventListener('DOMContentLoaded', function() {
   galleryLinks.forEach(function(link) {
     link.addEventListener('click', function(e) {
       e.preventDefault();
-      var imgSrc = this.querySelector('img').src;
-      document.getElementById('modalPhoto').src = imgSrc;
+      var modalPhoto = document.getElementById('modalPhoto');
+      var fullSrc = this.href;
+      // show the thumbnail at once, then swap in the full photo when it has loaded
+      modalPhoto.src = this.querySelector('img').src;
+      modalPhoto.setAttribute('data-full', fullSrc);
+      var full = new Image();
+      full.onload = function() {
+        if (modalPhoto.getAttribute('data-full') === fullSrc) modalPhoto.src = fullSrc;
+      };
+      full.src = fullSrc;
       $('#photoModal').modal('show');
     });
   });
