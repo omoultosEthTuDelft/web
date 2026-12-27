@@ -22,7 +22,7 @@ title: "Main page"
         <a href="https://scholar.google.ca/citations?user=r6fFwkQAAAAJ&hl=en" title="Google Scholar"><i class="fa-solid fa-graduation-cap"></i><span>Scholar</span></a>
         <a href="https://nl.linkedin.com/in/othonas-moultos-498585a9?trk=profile-badge" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i><span>LinkedIn</span></a>
         <a href="https://www.researchgate.net/profile/Othon-Moultos" title="ResearchGate"><i class="fa-brands fa-researchgate"></i><span>ResearchGate</span></a>
-        <a href="https://orcid.org/my-orcid?orcid=0000-0001-7477-9684" title="ORCID"><i class="fa-brands fa-orcid"></i><span>ORCID</span></a>
+        <a href="https://orcid.org/0000-0001-7477-9684" title="ORCID"><i class="fa-brands fa-orcid"></i><span>ORCID</span></a>
       </div>
     </div>
     <div class="hero-photo">

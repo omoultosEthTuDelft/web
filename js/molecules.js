@@ -306,7 +306,8 @@
   }
 
   resize();
-  window.addEventListener('resize', resize);
+  // resizing clears the canvas; with reduced motion there is no loop to repaint it
+  window.addEventListener('resize', function () { resize(); if (reduce) draw(); });
   var host = canvas.parentElement;
   host.addEventListener('pointermove', function (e) {
     var r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
